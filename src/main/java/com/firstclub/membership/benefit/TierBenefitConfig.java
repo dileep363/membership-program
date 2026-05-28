@@ -17,7 +17,7 @@ public class TierBenefitConfig {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "tier_id", nullable = false)
     private MembershipTier tier;
 
@@ -25,7 +25,7 @@ public class TierBenefitConfig {
     @Column(nullable = false)
     private BenefitType benefitType;
 
-    @Column(precision = 10, scale = 2)
+    @Column(name = "benefit_value", precision = 10, scale = 2)
     private BigDecimal value;
 
     @Column(nullable = false)

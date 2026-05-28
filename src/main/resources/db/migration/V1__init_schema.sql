@@ -38,7 +38,7 @@ CREATE TABLE tier_benefit_config (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     tier_id BIGINT NOT NULL,
     benefit_type VARCHAR(30) NOT NULL,
-    value DECIMAL(10,2),
+    benefit_value DECIMAL(10,2),
     active BOOLEAN NOT NULL DEFAULT TRUE,
     CONSTRAINT fk_benefit_tier FOREIGN KEY (tier_id) REFERENCES membership_tier(id)
 );
@@ -53,7 +53,7 @@ CREATE TABLE subscription (
     end_date TIMESTAMP NOT NULL,
     version BIGINT NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_sub_plan FOREIGN KEY (plan_id) REFERENCES membership_plan(id),
     CONSTRAINT fk_sub_tier FOREIGN KEY (tier_id) REFERENCES membership_tier(id)
 );
@@ -65,5 +65,5 @@ CREATE TABLE user_order_summary (
     total_order_value DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     window_start_date DATE NOT NULL,
     cohort_id VARCHAR(100),
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

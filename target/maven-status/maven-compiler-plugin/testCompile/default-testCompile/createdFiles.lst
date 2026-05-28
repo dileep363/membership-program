@@ -1,0 +1,5 @@
+com/firstclub/membership/api/PlanControllerIntegrationTest.class
+com/firstclub/membership/tier/TierEvaluationEngineTest.class
+com/firstclub/membership/order/OrderEventHandlerTest.class
+com/firstclub/membership/plan/PlanServiceTest.class
+com/firstclub/membership/subscription/SubscriptionServiceTest.class

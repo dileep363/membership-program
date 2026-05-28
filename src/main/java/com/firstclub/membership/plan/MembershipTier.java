@@ -1,5 +1,6 @@
 package com.firstclub.membership.plan;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +10,7 @@ import lombok.AllArgsConstructor;
 @Entity
 @Table(name = "membership_tier")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class MembershipTier {
 
     @Id
