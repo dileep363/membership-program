@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -28,6 +29,9 @@ public class Subscription {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "tier_id", nullable = false)
     private MembershipTier tier;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal lockedPrice;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

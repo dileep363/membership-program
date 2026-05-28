@@ -1,0 +1,1 @@
+ALTER TABLE subscription ADD COLUMN locked_price DECIMAL(10, 2) NOT NULL DEFAULT 0;

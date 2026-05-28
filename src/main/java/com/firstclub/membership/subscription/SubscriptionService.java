@@ -30,13 +30,14 @@ public class SubscriptionService {
         MembershipTier tier = tierRepository.findById(tierId)
             .orElseThrow(() -> new IllegalArgumentException("Tier not found: " + tierId));
 
-        pricingRepository.findByPlanIdAndTierIdAndActiveTrue(planId, tierId)
+        var pricing = pricingRepository.findByPlanIdAndTierIdAndActiveTrue(planId, tierId)
             .orElseThrow(() -> new PlanTierPricingNotFoundException(planId, tierId));
 
         Subscription sub = new Subscription();
         sub.setUserId(userId);
         sub.setPlan(plan);
         sub.setTier(tier);
+        sub.setLockedPrice(pricing.getPrice());
         sub.setStatus(SubscriptionStatus.ACTIVE);
         sub.setStartDate(LocalDateTime.now());
         sub.setEndDate(LocalDateTime.now().plusDays(plan.getDurationDays()));

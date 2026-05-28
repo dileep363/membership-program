@@ -3,6 +3,7 @@ package com.firstclub.membership.api;
 import com.firstclub.membership.benefit.BenefitService;
 import com.firstclub.membership.benefit.TierBenefitConfig;
 import com.firstclub.membership.plan.*;
+import com.firstclub.membership.plan.PlansOverview;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,11 @@ public class PlanController {
 
     private final PlanService planService;
     private final BenefitService benefitService;
+
+    @GetMapping("/plans/overview")
+    public ResponseEntity<PlansOverview> getOverview() {
+        return ResponseEntity.ok(planService.getOverview());
+    }
 
     @GetMapping("/plans")
     public ResponseEntity<List<MembershipPlan>> getPlans() {
